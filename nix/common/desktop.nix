@@ -80,12 +80,12 @@ in
     services.libinput.enable = true;
 
     # Enable Dank Linux
-    programs.dms-shell = {
+    programs.dux-shell = {
       enable = true;
       systemd.enable = true;
     };
     programs.niri.enable = true;
-    services.displayManager.dms-greeter = {
+    services.displayManager.dux-greeter = {
       enable = true;
       compositor.name = "niri";
     };
