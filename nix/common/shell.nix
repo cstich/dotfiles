@@ -11,6 +11,7 @@
     pkgs.grc
     pkgs.fishPlugins.fzf-fish
     pkgs.powerline-go
+    pkgs.television
     pkgs.zoxide
   ];
 
