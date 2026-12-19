@@ -111,9 +111,10 @@ in
     };
 
     # Steam is a funny program to install
-    # TODO This currently fails; open issue
-    programs.steam.enable = true; 
-    programs.xwayland.enable = true;
+    programs.steam = {
+      enable = true;
+      package = pkgs.steam.override { extraArgs = "-system-composer"; };
+    };
     programs.ssh.enableAskPassword = false;
 
     # Allow flatpaks
