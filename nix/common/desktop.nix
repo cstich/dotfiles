@@ -30,6 +30,7 @@ in
        dconf
        dconf-editor
        discord
+       dux-calendar
        unstable.displaycal
        evince
        firefox
