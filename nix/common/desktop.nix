@@ -75,6 +75,9 @@ in
 
        # containers
        distrobox
+
+       # As we are using niri we need a way to run xwayland outside the composer
+       xwayland-satellite
       ];
       
     # Enable touchpad support.
@@ -110,6 +113,7 @@ in
     # Steam is a funny program to install
     # TODO This currently fails; open issue
     programs.steam.enable = true; 
+    programs.xwayland.enable = true;
     programs.ssh.enableAskPassword = false;
 
     # Allow flatpaks
