@@ -5,7 +5,6 @@
       bat
       bottom
       curl
-      unstable.devenv
       eza
       fd
       fzf
