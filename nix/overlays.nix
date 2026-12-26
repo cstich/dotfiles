@@ -1,5 +1,6 @@
 [
-(self: super: {
+  (self: super: {
+    chroma-ls = super.callPackage ./pkgs/chroma-ls.nix { };
   })
 ]
 

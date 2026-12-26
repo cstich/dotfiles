@@ -10,7 +10,7 @@
       fzf
       git
       gptfdisk
-      unstable.helix
+      helix
       btop
       htop
       kitty # So that xterm-kitty exists on the system
@@ -28,6 +28,7 @@
       which
       zellij
       zip
+      chroma-ls
     ];
   
   programs.ssh.startAgent = false;
