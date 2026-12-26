@@ -8,11 +8,10 @@ background: &background "#fafafa"
 black: &black "#383a42"
 blue: &blue "#0184bc"
 green: &green "#50a14f"
-orange: &orange "#ffb86c"
+orange: &orange "#c18401"
 magenta: &magenta "#a626a4"
 red: &red "#e45649"
 yellow: &yellow "#c18401"
-yellow_bright: &yellow_bright "#e5c07b"
 
 # Skin...
 k9s:

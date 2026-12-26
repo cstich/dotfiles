@@ -91,6 +91,32 @@
       compositor.name = "niri";
     };
 
+    # greetd starts the session command right after PAM opens the session,
+    # before logind has started the user manager and its D-Bus socket
+    # (/run/user/<uid>/bus). niri-session then fails on every
+    # `systemctl --user` call, exits immediately, and greetd bounces back
+    # to the greeter. Shadow the niri.desktop session entry with one whose
+    # Exec waits for the user bus before exec'ing the real niri-session.
+    services.displayManager.sessionPackages = lib.mkForce [
+      ((pkgs.writeTextDir "share/wayland-sessions/niri.desktop" ''
+        [Desktop Entry]
+        Name=Niri
+        Comment=A scrollable-tiling Wayland compositor
+        Exec=${
+          pkgs.writeShellScript "niri-greetd-session" ''
+            export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+            for _ in $(seq 1 100); do
+              [ -S "$XDG_RUNTIME_DIR/bus" ] && break
+              sleep 0.1
+            done
+            exec ${config.programs.niri.package}/bin/niri-session "$@"
+          ''
+        }
+        Type=Application
+        DesktopNames=niri
+      '') // { providedSessions = [ "niri" ]; })
+    ];
+
 
     # Docker
     virtualisation.docker.enable = true;

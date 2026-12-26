@@ -35,7 +35,7 @@ language-servers = [
 [[language]]
 name = "conf"
 scope = "source.conf"
-file-types = ["conf"]
+file-types = ["conf", "kdl", "ini"]
 language-servers = ["chroma-ls"]
 
 [[language]]

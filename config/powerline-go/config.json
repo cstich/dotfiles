@@ -1,0 +1,74 @@
+{
+  "theme": "onehalf-light",
+  "themes": {
+    "onehalf-light": {
+      "Reset": 255,
+
+      "DefaultFg": 0,
+      "DefaultBg": 7,
+
+      "UsernameFg": 0,
+      "UsernameBg": 15,
+      "UsernameRootBg": 1,
+
+      "HostnameFg": 0,
+      "HostnameBg": 15,
+
+      "HomeSpecialDisplay": true,
+      "HomeFg": 0,
+      "HomeBg": 6,
+      "AliasFg": 0,
+      "AliasBg": 6,
+
+      "PathFg": 0,
+      "PathBg": 7,
+      "CwdFg": 0,
+      "SeparatorFg": 250,
+
+      "ReadonlyFg": 15,
+      "ReadonlyBg": 1,
+
+      "SSHFg": 0,
+      "SSHBg": 6,
+
+      "RepoCleanFg": 0,
+      "RepoCleanBg": 2,
+      "RepoDirtyFg": 0,
+      "RepoDirtyBg": 1,
+
+      "JobsFg": 0,
+      "JobsBg": 7,
+
+      "CmdPassedFg": 0,
+      "CmdPassedBg": 7,
+      "CmdFailedFg": 15,
+      "CmdFailedBg": 1,
+
+      "GitAheadFg": 0,
+      "GitAheadBg": 7,
+      "GitBehindFg": 0,
+      "GitBehindBg": 7,
+      "GitStagedFg": 0,
+      "GitStagedBg": 2,
+      "GitNotStagedFg": 0,
+      "GitNotStagedBg": 3,
+      "GitUntrackedFg": 0,
+      "GitUntrackedBg": 6,
+      "GitConflictedFg": 15,
+      "GitConflictedBg": 1,
+      "GitStashedFg": 0,
+      "GitStashedBg": 5,
+
+      "VirtualEnvFg": 0,
+      "VirtualEnvBg": 6,
+
+      "TimeFg": 0,
+      "TimeBg": 7,
+      "DurationFg": 0,
+      "DurationBg": 7,
+
+      "NixShellFg": 0,
+      "NixShellBg": 6
+    }
+  }
+}

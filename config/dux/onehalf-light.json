@@ -1,0 +1,27 @@
+
+{
+  "name": "OneLight",
+  "primary": "#0184BC",
+  "primaryText": "#FFFFFF",
+  "primaryContainer": "#D6EEFA",
+  "secondary": "#A626A4",
+  "secondaryText": "#FFFFFF",
+  "secondaryContainer": "#F3DDF2",
+  "surface": "#FAFAFA",
+  "surfaceText": "#383A42",
+  "surfaceVariant": "#F0F0F1",
+  "surfaceVariantText": "#383A42",
+  "surfaceTint": "#0184BC",
+  "background": "#FAFAFA",
+  "backgroundText": "#383A42",
+  "outline": "#C8C8CA",
+  "surfaceContainerLowest": "#FFFFFF",
+  "surfaceContainerLow": "#FAFAFA",
+  "surfaceContainer": "#F3F3F4",
+  "surfaceContainerHigh": "#EAEAEF",
+  "surfaceContainerHighest": "#E0E1E5",
+  "error": "#E45649",
+  "warning": "#C18401",
+  "info": "#0184BC",
+  "matugen_type": "scheme-tonal-spot"
+}

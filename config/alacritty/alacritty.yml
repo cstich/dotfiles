@@ -4,6 +4,10 @@ colors:
     background: '0xfafafa'
     foreground: '0x383a42'
 
+  selection:
+    background: '0xbfceff'
+    text: '0x383a42'
+
   normal:
     black: '0x383a42'
     red: '0xe45649'
@@ -12,17 +16,24 @@ colors:
     blue: '0x0184bc'
     magenta: '0xa626a4'
     cyan: '0x0997b3'
-    white: '0xfafafa'
+    white: '0xd4d4d4'
 
   bright:
-    black: '0x383a42'
+    black: '0x696c77'
     red: '0xe45649'
     green: '0x50a14f'
     yellow: '0xc18401'
     blue: '0x0184bc'
     magenta: '0xa626a4'
     cyan: '0x0997b3'
-    white: '0xfafafa'
+    white: '0xb8b8b8'
+
+  # match kitty's 256-palette grey overrides (used by index-based themes like powerline-go)
+  indexed_colors:
+    - { index: 240, color: '0x767676' }
+    - { index: 244, color: '0x696c77' }
+    - { index: 250, color: '0x696c77' }
+    - { index: 254, color: '0x383a42' }
 
 shell:
   program: zsh

@@ -21,6 +21,10 @@ ln -sf $SCRIPTPATH/config/euporie ~/.config/
 rm ~/.config/k9s -rf
 ln -sf $SCRIPTPATH/config/k9s ~/.config/
 ln -sf $SCRIPTPATH/direnvrc ~/.direnvrc
+rm ~/.config/powerline-go -rf
+ln -sf $SCRIPTPATH/config/powerline-go ~/.config/
+rm ~/.config/fuzzel -rf
+ln -sf $SCRIPTPATH/config/fuzzel ~/.config/
 
 # Import the key for pass
 if command -v pass &> /dev/null
