@@ -2,18 +2,18 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports =
     [ # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
       # <nixpkgs/nixos/modules/profiles/hardened.nix>
-      ./common/common.nix
-      ./common/desktop.nix
-      ./common/shell.nix
-      ./common/fonts.nix
-      ./common/syncthing.nix
+      ../../common/common.nix
+      ../../common/desktop.nix
+      ../../common/shell.nix
+      ../../common/fonts.nix
+      ../../common/syncthing.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -89,7 +89,7 @@
   users.users.christoph = {
     isNormalUser = true;
     extraGroups = [ "wheel" "backupadmins" ]; # Enable ‘sudo’ for the user.
-    openssh.authorizedKeys.keyFiles = [ "/home/christoph/Secrets/authorized_keys" ];
+    openssh.authorizedKeys.keyFiles = [ inputs.authorizedKeys ];
   };
 
   users.users.backupuser= {

@@ -1,20 +1,20 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 let
   ipEth = "192.168.1.1";
   extEth = "eno1";
   intEth = "enp2s0";
   wifi = "wlp1s0";
-  secrets = import ./common/secrets.nix;
+  secrets = import inputs.secrets;
 in
 
 {
   imports =
     [ # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
       # <nixpkgs/nixos/modules/profiles/hardened.nix>
-      ./common/shell.nix
-      ./common/common.nix
+      ../../common/shell.nix
+      ../../common/common.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -109,7 +109,7 @@ in
   users.users.christoph = {
     isNormalUser = true;
     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-    openssh.authorizedKeys.keyFiles = [ "/home/christoph/Secrets/authorized_keys" ];
+    openssh.authorizedKeys.keyFiles = [ inputs.authorizedKeys ];
   };
 
   # List packages installed in system profile. To search, run:

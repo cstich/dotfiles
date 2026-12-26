@@ -39,7 +39,15 @@ then
 fi
 
 if [[ -e /etc/NIXOS ]]; then
-    sudo ln -sf "$SCRIPTPATH/nix/$HOSTNAME.nix" /etc/nixos/configuration.nix
-    ln -sf $SCRIPTPATH/nix/nixpkgs ~/.config/
-    ln -sf /home/$USER/Secrets/secrets.nix $SCRIPTPATH/nix/common/secrets.nix
+    # NixOS is configured through the flake in this repo. Each host has its
+    # own module under nix/hosts/$HOSTNAME/.
+    # Refresh the hardware configuration from this machine.
+    cp /etc/nixos/hardware-configuration.nix "$SCRIPTPATH/nix/hosts/$HOSTNAME/hardware-configuration.nix"
+    # Remove leftovers from the old channel-based setup.
+    if [[ -L /etc/nixos/configuration.nix ]]; then
+        sudo rm /etc/nixos/configuration.nix
+    fi
+    rm -f ~/.config/nixpkgs
+    echo "Apply the NixOS configuration for this host ($HOSTNAME) with:"
+    echo "sudo nixos-rebuild switch --flake $SCRIPTPATH#$HOSTNAME"
 fi

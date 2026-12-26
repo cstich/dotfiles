@@ -1,10 +1,6 @@
 {pkgs, ...}:
 
 let
-  # Import unstable channel.
-  # sudo nix-channel --add http://nixos.org/channels/nixos-unstable nixos-unstable
-  # sudo nix-channel --update nixos-unstable
-  unstable = import <nixos-unstable> {};
   neovim-python-packages = pythonPackages: with pythonPackages; [
     # neovim dependencies
     pynvim

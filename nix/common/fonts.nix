@@ -1,8 +1,5 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 
-let
-    unstable = import <nixos-unstable> {};
-in
 {
   fonts = {
     enableDefaultPackages = true;

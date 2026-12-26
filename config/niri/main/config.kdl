@@ -62,9 +62,7 @@ input {
     }
 
     tablet {
-        // off
-        // left-handed
-        // calibration-matrix 1.0 0.0 0.0 0.0 1.0 0.0
+        map-to-output "HDMI-A-1"
     }
 
     // Uncomment this to make the mouse warp to the center of newly focused windows.
@@ -636,3 +634,4 @@ binds {
 include "dms/outputs.kdl"
 include "dms/binds.kdl"
 include "dms/cursor.kdl"
+include "dms/input.kdl"

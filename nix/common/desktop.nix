@@ -1,8 +1,4 @@
-{config, lib, pkgs, ...}:
-
-let
-  unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
-in
+{ config, lib, pkgs, unstable, ... }:
 
 {
 
@@ -27,6 +23,7 @@ in
        
        # Deskotp things
        alacritty
+       catt
        dconf
        dconf-editor
        discord
@@ -47,6 +44,7 @@ in
        lapce
        libreoffice
        meld
+       mpv
        nautilus
        peek
        qtpass
@@ -54,7 +52,6 @@ in
        transmission_4-gtk
        virtualbox
        veracrypt
-       unstable.vlc
        unstable.wezterm
        wl-clipboard
 

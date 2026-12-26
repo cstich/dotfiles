@@ -2,26 +2,25 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
-let 
+let
   hostname = "marmot";
 in
 
 {
   imports =
-    [ 
-      <nixpkgs/nixos/modules/services/hardware/sane_extra_backends/brscan4.nix>
+    [
       # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
 
       # Custom modules
-      ./common/common.nix
-      ./common/helix.nix
-      ./common/shell.nix
-      ./common/fonts.nix
-      ./common/desktop.nix
-      ./common/syncthing.nix
+      ../../common/common.nix
+      ../../common/helix.nix
+      ../../common/shell.nix
+      ../../common/fonts.nix
+      ../../common/desktop.nix
+      ../../common/syncthing.nix
     ];
 
   # TODO Factor out marmot specific settings
@@ -61,6 +60,12 @@ in
 
   # Different driver for wacom tablet
   hardware.opentabletdriver.enable = true;
+
+  # Brother scanner support
+  hardware.sane = {
+    enable = true;
+    brscan4.enable = true;
+  };
 
   # Virtualization settings
   boot.kernelModules = [ "kvm-amd" "kvm-intel"];
@@ -111,13 +116,11 @@ in
   # $ nix-env -qaP | grep wget
   nixpkgs.config.allowUnfree = true;
 
-  environment.systemPackages = let 
-    unstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
-  in with pkgs; [
-     signal-desktop    
+  environment.systemPackages = with pkgs; [
+     signal-desktop
      lm_sensors
      gsmartcontrol
-  ] 
+  ]
   ++ lib.optionals config.services.samba.enable [ kdenetwork-filesharing pkgs.samba ];
   
   # List services that you want to enable:
@@ -154,7 +157,7 @@ in
     description = "Christoph Stich";
     extraGroups = ["audio" "wheel" "networkManager" "scanner" "lp"];
     uid = 1000;
-    openssh.authorizedKeys.keyFiles = ["/home/christoph/Secrets/authorized_keys" ];
+    openssh.authorizedKeys.keyFiles = [ inputs.authorizedKeys ];
   }; 
 
   # Extra docker settings
