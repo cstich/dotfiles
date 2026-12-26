@@ -148,6 +148,24 @@ syntax enable
 set termguicolors     " enable true colors support
 colorscheme onehalf-lush
 
+" fzf colors (OneHalf Light)
+let g:fzf_colors = {
+    \ 'fg':      ['fg', '#383a42'],
+    \ 'bg':      ['bg', '#fafafa'],
+    \ 'hl':      ['fg', '#0184bc'],
+    \ 'fg+':     ['fg', '#383a42'],
+    \ 'bg+':     ['bg', '#bfceff'],
+    \ 'hl+':     ['fg', '#0184bc'],
+    \ 'gutter':  ['bg', '#fafafa'],
+    \ 'prompt':  ['fg', '#0184bc'],
+    \ 'spinner': ['fg', '#a626a4'],
+    \ 'pointer': ['fg', '#50a14f'],
+    \ 'marker':  ['fg', '#e45649'],
+    \ 'header':  ['fg', '#696c77'],
+    \ 'info':    ['fg', '#696c77'],
+    \ 'border':  ['fg', '#696c77'],
+    \ }
+
 " Use Unix as the standard file type
 set fileformat=unix
 
