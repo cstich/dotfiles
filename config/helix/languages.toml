@@ -33,12 +33,21 @@ language-servers = [
 ]
 
 [[language]]
+name = "conf"
+scope = "source.conf"
+file-types = ["conf"]
+language-servers = ["chroma-ls"]
+
+[[language]]
 name = "yaml"
 file-types = ["yaml", "yml", "yaml.tpl"]
 language-servers = [
   {name = "typos",  only-features = [ ], except-features = [ ] },
   {name = "yaml-language-server",  only-features = [ ], except-features = [ ] },
 ]
+
+[language-server.chroma-ls]
+command = "chroma-ls"
 
 [language-server.helix-assist]
 command = "helix-assist"
